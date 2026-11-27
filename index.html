@@ -479,8 +479,10 @@
                                                 </td>
                                                 <td>:</td>
                                                 <td>
-                                                    <span class="badge badge-info">356 jours restants </span>
-                                                </td>
+													 <span class="badge badge-info" id="remaining-days">
+													            Calcul en cours...
+													        </span>                                           
+												</td>
                                             </tr>
 
                                                <tr>
@@ -929,72 +931,58 @@
 
                 }
             });
-	
-
-		function updateRemainingDays() {
-		
-		    // Date d'expiration de la carte (à personnaliser)
-		    const expirationDate = "2027-11-18";
-		
-		    const [year, month, day] = expirationDate.split("-").map(Number);
-		
-		    const expiration = new Date(year, month - 1, day);
-		    const today = new Date();
-		
-		    today.setHours(0, 0, 0, 0);
-		
-		    const difference = expiration - today;
-		
-		    const remainingDays = Math.ceil(
-		        difference / (1000 * 60 * 60 * 24)
-		    );
-		
-		    const element = document.getElementById("remaining-days");
-		
-		    if (remainingDays > 0) {
-		        element.textContent = remainingDays + " jours restants";
-		    } else if (remainingDays === 0) {
-		        element.textContent = "Expire aujourd'hui";
-		    } else {
-		        element.textContent = "Carte expirée";
-		    }
-		}
-		
-		updateRemainingDays();
-
-		
-		function updateCreationDuration() {
-		
-		    // Date de création de la carte
-		    const creationDate = new Date(2026, 10, 18);
-		
-		    const today = new Date();
-		    today.setHours(0, 0, 0, 0);
-		
-		    const difference = today - creationDate;
-		
-		    const days = Math.floor(
-		        difference / (1000 * 60 * 60 * 24)
-		    );
-		
-		    const element = document.getElementById("creation-duration");
-		
-		    if (days < 0) {
-		        element.textContent = "Date invalide";
-		    } else if (days === 0) {
-		        element.textContent = "Aujourd'hui";
-		    } else if (days === 1) {
-		        element.textContent = "Il y a 1 jour";
-		    } else {
-		        element.textContent = "Il y a " + days + " jours";
-		    }
-		}
-		
-		updateCreationDuration();
-
-	</script>
-	
-	
-</body>
-
+		</script>
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+			
+			    // DATE D'EXPIRATION
+			    const expirationDate = new Date(2027, 10, 18);
+			
+			    // DATE DE CRÉATION
+			    const creationDate = new Date(2026, 10, 18);
+			
+			    // DATE ACTUELLE
+			    const today = new Date();
+			    today.setHours(0, 0, 0, 0);
+			
+			    // 1. CALCUL DES JOURS RESTANTS
+			    const remainingElement = document.getElementById("remaining-days");
+			
+			    if (remainingElement) {
+			        const difference = expirationDate - today;
+			        const days = Math.ceil(difference / 86400000);
+			
+			        if (days > 1) {
+			            remainingElement.textContent = days + " jours restants";
+			        } else if (days === 1) {
+			            remainingElement.textContent = "1 jour restant";
+			        } else if (days === 0) {
+			            remainingElement.textContent = "Expire aujourd'hui";
+			        } else {
+			            remainingElement.textContent = "Carte expirée";
+			        }
+			    }
+			
+			    // 2. CALCUL DE LA DURÉE DEPUIS LA CRÉATION
+			    const creationElement = document.getElementById("creation-duration");
+			
+			    if (creationElement) {
+			        const difference = today - creationDate;
+			        const days = Math.floor(difference / 86400000);
+			
+			        if (days < 0) {
+			            creationElement.textContent = "Date invalide";
+			        } else if (days === 0) {
+			            creationElement.textContent = "Aujourd'hui";
+			        } else if (days === 1) {
+			            creationElement.textContent = "Il y a 1 jour";
+			        } else {
+			            creationElement.textContent = "Il y a " + days + " jours";
+			        }
+			    }
+			
+			});
+		</script>
+	</body>
 </html>
+
