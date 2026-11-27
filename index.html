@@ -479,7 +479,7 @@
                                                 </td>
                                                 <td>:</td>
                                                 <td>
-                                                    <span class="badge badge-info">1 an restant </span>
+                                                    <span class="badge badge-info">356 jours restants </span>
                                                 </td>
                                             </tr>
 
@@ -555,8 +555,14 @@
                                 </div>                                
                             </div>
                             <div class="float-end ms-auto"><a href="https://www.setram.dz/customer/card/renewal/14733" class="btn btn-secondary ms-auto"><i class="fa fa-paper-plane-o me-2"></i>Renouveler ma carte</a></div>
-                            <small class="fs-13"><i class="feather feather-clock text-muted me-1"></i>Date de création <span class="text-muted">il y a 1 an</span></small>
-                        </div>
+							<small class="fs-13">
+							    <i class="feather feather-clock text-muted me-1"></i>
+							    Date de création
+							    <span class="text-muted" id="creation-duration">
+							        Calcul en cours...
+							    </span>
+							</small>                      
+						</div>
                         <div class="card-body pt-2 px-6 mx-1">
                             <div class="row">
                                 <div  class="virtual_card">
@@ -923,8 +929,70 @@
 
                 }
             });
-		</script>
+	
 
+		function updateRemainingDays() {
+		
+		    // Date d'expiration de la carte (à personnaliser)
+		    const expirationDate = "2027-11-18";
+		
+		    const [year, month, day] = expirationDate.split("-").map(Number);
+		
+		    const expiration = new Date(year, month - 1, day);
+		    const today = new Date();
+		
+		    today.setHours(0, 0, 0, 0);
+		
+		    const difference = expiration - today;
+		
+		    const remainingDays = Math.ceil(
+		        difference / (1000 * 60 * 60 * 24)
+		    );
+		
+		    const element = document.getElementById("remaining-days");
+		
+		    if (remainingDays > 0) {
+		        element.textContent = remainingDays + " jours restants";
+		    } else if (remainingDays === 0) {
+		        element.textContent = "Expire aujourd'hui";
+		    } else {
+		        element.textContent = "Carte expirée";
+		    }
+		}
+		
+		updateRemainingDays();
+
+		
+		function updateCreationDuration() {
+		
+		    // Date de création de la carte
+		    const creationDate = new Date(2026, 10, 18);
+		
+		    const today = new Date();
+		    today.setHours(0, 0, 0, 0);
+		
+		    const difference = today - creationDate;
+		
+		    const days = Math.floor(
+		        difference / (1000 * 60 * 60 * 24)
+		    );
+		
+		    const element = document.getElementById("creation-duration");
+		
+		    if (days < 0) {
+		        element.textContent = "Date invalide";
+		    } else if (days === 0) {
+		        element.textContent = "Aujourd'hui";
+		    } else if (days === 1) {
+		        element.textContent = "Il y a 1 jour";
+		    } else {
+		        element.textContent = "Il y a " + days + " jours";
+		    }
+		}
+		
+		updateCreationDuration();
+
+	</script>
 	
 	
 </body>
